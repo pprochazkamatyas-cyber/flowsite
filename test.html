@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <title>Test — Interaktivní 3D srovnání webu</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preload" as="font" href="/fonts/PPNeueMontreal-Light.woff2?6b8baf9c2be548c40ad3d89e520b72ac" crossorigin="">
+  <link rel="preload" as="font" href="/fonts/PPNeueMontreal-Regular.woff2?e975bf8371aec1efabce9f2164d14431" crossorigin="">
+  <link rel="preload" as="font" href="/fonts/PPNeueMontreal-SemiBold.woff2?82363d624b471941cd6b3f2e06777e06" crossorigin="">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/favicon-32x32.png">
+  <style>
+    @font-face {
+      font-family: PPNeueMontreal;
+      font-weight: 200;
+      font-style: normal;
+      font-display: swap;
+      src: url(/fonts/PPNeueMontreal-Light.woff2) format("woff2"), url(/fonts/PPNeueMontreal-Light.woff) format("woff");
+    }
+    @font-face {
+      font-family: PPNeueMontreal;
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      src: url(/fonts/PPNeueMontreal-Regular.woff2) format("woff2"), url(/fonts/PPNeueMontreal-Regular.woff) format("woff");
+    }
+    @font-face {
+      font-family: PPNeueMontreal;
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+      src: url(/fonts/PPNeueMontreal-SemiBold.woff2) format("woff2"), url(/fonts/PPNeueMontreal-SemiBold.woff) format("woff");
+    }
+  </style>
+  <link rel="stylesheet" href="/css/test-showcase.css">
+</head>
+<body>
+  <canvas id="test-bg-canvas"></canvas>
+
+  <header class="test-header">
+    <a class="test-logo" href="/">
+      <img src="/images/dala-d.png" alt="Logo">
+      <span>Dala</span>
+    </a>
+    <div class="test-header-actions">
+      <a class="test-back-link" href="/">Zpět na hlavní web</a>
+      <a class="test-cta-pill" href="https://askdala.typeform.com/to/lSujgyr8" target="_blank" rel="noopener">Domluvit konzultaci</a>
+    </div>
+  </header>
+
+  <main class="test-main">
+    <section class="test-intro">
+      <div class="test-kicker">Interaktivní srovnání v reálném čase</div>
+      <h1 class="test-title">Šablona vs. 3D zážitek</h1>
+      <p class="test-subtitle">
+        Přetáhněte posuvník přímo v okně prohlížeče nebo přepněte obor. Podívejte se na rozdíl mezi běžným webem a interaktivním 3D zážitkem, který okamžitě mění vnímání vaší hodnoty.
+      </p>
+    </section>
+
+    <div class="test-controls">
+      <div class="mode-toggle" role="group" aria-label="Režim srovnání">
+        <button class="mode-btn" type="button" data-mode="before">Běžná šablona</button>
+        <button class="mode-btn is-active" type="button" data-mode="split">Porovnat 50 / 50</button>
+        <button class="mode-btn" type="button" data-mode="after">Náš 3D web</button>
+      </div>
+
+      <div class="niche-pills" role="group" aria-label="Výběr oboru">
+        <button class="niche-btn is-active" type="button" data-niche="finance">Finanční poradce</button>
+        <button class="niche-btn" type="button" data-niche="realty">Realitní makléř</button>
+        <button class="niche-btn" type="button" data-niche="mortgage">Hypoteční specialista</button>
+      </div>
+    </div>
+
+    <div class="stage-perspective">
+      <div class="browser-3d" id="browser-3d">
+        <div class="browser-sheen"></div>
+        <div class="browser-chrome">
+          <div class="chrome-dots"><span></span><span></span><span></span></div>
+          <div class="chrome-url" id="chrome-url">novakwealth.cz — 3D interaktivní web</div>
+          <div class="chrome-badge">Táhněte posuvník ⇄</div>
+        </div>
+
+        <div class="browser-viewport" id="browser-viewport">
+          <!-- BEFORE: Generic template -->
+          <div class="pane pane-before">
+            <div class="mock-old-nav">
+              <div class="mock-old-brand" id="old-brand">Jan Novák — Finanční služby</div>
+              <div class="mock-old-links">
+                <span>O nás</span><span>Služby</span><span>Reference</span><span>Kontakt</span>
+              </div>
+            </div>
+            <div class="mock-old-hero">
+              <div>
+                <div class="mock-old-tag" id="old-tag">Finanční poradenství</div>
+                <h2 class="mock-old-h1" id="old-h1">Komplexní finanční služby pro vaši rodinu</h2>
+                <p class="mock-old-p" id="old-p">Nabízíme pojištění, hypotéky a investice od roku 2015. Naším cílem je dlouhodobá spokojenost klienta a individuální přístup.</p>
+                <div class="mock-old-btn">Kontaktujte nás</div>
+                <div class="mock-old-cards">
+                  <div class="mock-old-card"><strong>Profesionalita</strong>Individuální přístup</div>
+                  <div class="mock-old-card"><strong>Zkušenosti</strong>Více než 10 let</div>
+                  <div class="mock-old-card"><strong>Spolehlivost</strong>Férové jednání</div>
+                </div>
+              </div>
+              <div class="mock-old-stockbox">
+                <div class="mock-old-stock-icon">📷</div>
+                <div><strong>Fotobanka — podání ruky v obleku</strong><br>Stejná šablona jako dalších 40 webů na Googlu</div>
+              </div>
+            </div>
+            <div class="pane-label pane-label-before">Běžná šablona</div>
+          </div>
+
+          <!-- AFTER: Bespoke 3D Interactive Experience -->
+          <div class="pane pane-after" id="pane-after">
+            <canvas id="mini-3d-canvas"></canvas>
+            <div class="mock-new-nav">
+              <div class="mock-new-brand">
+                <span class="mock-new-brand-dot"></span>
+                <span id="new-brand">Novák Wealth</span>
+              </div>
+              <div class="mock-new-links">
+                <span>Přístup</span><span>Výsledky</span>
+                <span class="mock-new-nav-cta">Konzultace</span>
+              </div>
+            </div>
+            <div class="mock-new-hero">
+              <div class="mock-new-kicker" id="new-kicker">PRIVÁTNÍ FINANČNÍ ARCHITEKTURA</div>
+              <h2 class="mock-new-h1" id="new-h1">Jistota, která je vidět na první pohled.</h2>
+              <p class="mock-new-p" id="new-p">Spravujeme kapitál klientů s přesností a klidem. Domluvte si osobní strategickou konzultaci během 30 vteřin.</p>
+              <div class="mock-new-actions">
+                <div class="mock-new-btn">Domluvit schůzku</div>
+                <div class="mock-new-live">● 0,5 s Halo efekt</div>
+              </div>
+            </div>
+            <div class="pane-label pane-label-after">Náš 3D web</div>
+          </div>
+
+          <div class="split-handle" id="split-handle">
+            <div class="split-knob">⇄</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="metrics-grid" aria-live="polite">
+      <div class="metric-item">
+        <div class="metric-label">Průměrná doba na webu</div>
+        <div class="metric-value" id="metric-time">0:59</div>
+        <div class="metric-sub">0:08 šablona → 1:42 3D web</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-label">Konverzní poměr</div>
+        <div class="metric-value" id="metric-conv">2.8 %</div>
+        <div class="metric-sub">0.7 % šablona → 4.5 % 3D web</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-label">Okamžitý odchod (Bounce)</div>
+        <div class="metric-value" id="metric-bounce">49 %</div>
+        <div class="metric-sub">78 % šablona → 24 % 3D web</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-label">Dojem v prvních 0,5 s</div>
+        <div class="metric-value is-text" id="metric-effect">Znatelný kontrast</div>
+        <div class="metric-sub" id="metric-effect-sub">Přechod od šablony k zážitku</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/scripts/test-showcase.js"></script>
+</body>
+</html>
