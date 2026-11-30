@@ -272,3 +272,26 @@ document.addEventListener("click", function (e) {
     window.scrollTo({ top: top, behavior: "smooth" });
   }
 });
+
+/* Cookie reject handler */
+document.addEventListener("click", function (e) {
+  var rej = e.target && e.target.closest ? e.target.closest(".js-cookie-notice-reject") : null;
+  if (rej) {
+    try { localStorage.setItem("flowsite_cookie_consent", "rejected"); } catch (_) {}
+    var notice = document.querySelector(".js-cookie-notice");
+    if (notice) {
+      notice.style.transition = "opacity 0.35s ease, transform 0.35s ease";
+      notice.style.opacity = "0";
+      notice.style.pointerEvents = "none";
+    }
+    return;
+  }
+  var acc = e.target && e.target.closest ? e.target.closest(".js-cookie-notice-toggle") : null;
+  if (acc) {
+    try { localStorage.setItem("flowsite_cookie_consent", "accepted"); } catch (_) {}
+  }
+});
+if (localStorage.getItem("flowsite_cookie_consent") === "rejected") {
+  var n = document.querySelector(".js-cookie-notice");
+  if (n) n.style.display = "none";
+}

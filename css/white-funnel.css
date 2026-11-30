@@ -730,3 +730,17 @@
   flex-shrink: 0;
   z-index: 5;
 }
+
+
+/* Cookie reject pill button matching original */
+.cookie-notice__reject {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(247, 247, 245, 0.24) !important;
+  color: #f7f7f5 !important;
+  margin-right: 0.5rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.cookie-notice__reject:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(247, 247, 245, 0.55) !important;
+}
