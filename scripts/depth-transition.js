@@ -6,7 +6,7 @@
   if (!container || !stage || slides.length !== 3) return;
 
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-  // C2 quintic smootherstep for liquid-smooth acceleration & deceleration
+  // C2 quintic smootherstep for buttery acceleration & deceleration
   const smootherstep = (e0, e1, x) => {
     const t = clamp((x - e0) / (e1 - e0), 0, 1);
     return t * t * t * (t * (t * 6 - 15) + 10);
@@ -23,11 +23,12 @@
     targetMy = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
   }, { passive: true });
 
-  // Pure GPU-composited transform + opacity (zero frame-by-frame CSS filter blur repaints)
-  const applySlide = (el, scale, yPx, opacity, rotX, rotY) => {
-    if (opacity <= 0.002) {
+  // Centered 3D depth-zoom + silky optical blur, skipping invisible slides for 60fps
+  const applySlide = (el, scale, opacity, blur, rotX, rotY) => {
+    if (opacity <= 0.003) {
       if (el.style.visibility !== 'hidden') {
         el.style.opacity = '0';
+        el.style.filter = 'none';
         el.style.visibility = 'hidden';
         el.classList.remove('is-active');
       }
@@ -37,16 +38,17 @@
       el.style.visibility = 'visible';
     }
     el.style.opacity = opacity.toFixed(4);
-    el.style.transform = `translate3d(0, ${yPx.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotateX(${(rotX * opacity).toFixed(3)}deg) rotateY(${(rotY * opacity).toFixed(3)}deg)`;
+    el.style.filter = blur > 0.12 ? `blur(${blur.toFixed(2)}px)` : 'none';
+    el.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)}) rotateX(${(rotX * opacity).toFixed(3)}deg) rotateY(${(rotY * opacity).toFixed(3)}deg)`;
     el.classList.toggle('is-active', opacity > 0.45);
   };
 
   const tick = () => {
-    curMx += (targetMx - curMx) * 0.06;
-    curMy += (targetMy - curMy) * 0.06;
+    curMx += (targetMx - curMx) * 0.065;
+    curMy += (targetMy - curMy) * 0.065;
 
-    const rotY = curMx * 2.2;
-    const rotX = -curMy * 1.5;
+    const rotY = curMx * 3.2;
+    const rotX = -curMy * 2.2;
 
     const rect = container.getBoundingClientRect();
     const vh = window.innerHeight || 1;
@@ -60,26 +62,40 @@
     if (curP < 0) {
       curP = targetP;
     } else {
-      curP += (targetP - curP) * 0.14;
-      if (Math.abs(targetP - curP) < 0.0002) curP = targetP;
+      curP += (targetP - curP) * 0.095;
+      if (Math.abs(targetP - curP) < 0.00015) curP = targetP;
     }
     const p = curP;
 
-    // Slide 0: crisp 0.00..0.24 -> glides forward & fades out 0.24..0.37
-    const t0Out = smootherstep(0.24, 0.37, p);
-    applySlide(slides[0], 1 + 0.065 * t0Out, -28 * t0Out, 1 - t0Out, rotX, rotY);
+    // Slide 0: sharp 0.00..0.22 -> zooms straight toward viewer & blurs out 0.22..0.41
+    const t0Out = smootherstep(0.22, 0.41, p);
+    applySlide(
+      slides[0],
+      1 + 0.34 * t0Out,
+      1 - t0Out,
+      9.5 * Math.pow(t0Out, 1.25),
+      rotX,
+      rotY
+    );
 
-    // Slide 1: glides in 0.33..0.46 -> crisp 0.46..0.60 -> glides forward & fades out 0.60..0.73
-    const t1In = smootherstep(0.33, 0.46, p);
-    const t1Out = smootherstep(0.60, 0.73, p);
-    const s1 = t1Out > 0 ? 1 + 0.065 * t1Out : 0.935 + 0.065 * t1In;
-    const y1 = t1Out > 0 ? -28 * t1Out : 28 * (1 - t1In);
+    // Slide 1: emerges from center depth 0.31..0.49 -> sharp -> zooms forward & blurs out 0.57..0.76
+    const t1In = smootherstep(0.31, 0.49, p);
+    const t1Out = smootherstep(0.57, 0.76, p);
+    const s1 = t1Out > 0 ? 1 + 0.34 * t1Out : 0.74 + 0.26 * t1In;
     const o1 = t1In * (1 - t1Out);
-    applySlide(slides[1], s1, y1, o1, rotX, rotY);
+    const b1 = 9.5 * Math.pow(1 - t1In, 1.25) + 9.5 * Math.pow(t1Out, 1.25);
+    applySlide(slides[1], s1, o1, b1, rotX, rotY);
 
-    // Slide 2: glides in 0.69..0.82 -> crisp 0.82..1.00
-    const t2In = smootherstep(0.69, 0.82, p);
-    applySlide(slides[2], 0.935 + 0.065 * t2In, 28 * (1 - t2In), t2In, rotX, rotY);
+    // Slide 2: emerges from center depth 0.66..0.84 -> sharp 0.84..1.00
+    const t2In = smootherstep(0.66, 0.84, p);
+    applySlide(
+      slides[2],
+      0.74 + 0.26 * t2In,
+      t2In,
+      9.5 * Math.pow(1 - t2In, 1.25),
+      rotX,
+      rotY
+    );
 
     requestAnimationFrame(tick);
   };
