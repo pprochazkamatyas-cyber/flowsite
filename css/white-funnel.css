@@ -524,3 +524,209 @@
   width: 100% !important;
   height: 100% !important;
 }
+
+
+/* Variant A: Centered 16:10 Horizontal Website Showcase */
+.team.team--showcase {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center;
+  min-height: auto !important;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.team-showcase-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 78rem;
+  margin: 0 auto 3.25rem;
+  position: relative;
+  z-index: 3;
+}
+
+.team--showcase .team__head {
+  margin: 0 !important;
+  text-align: left !important;
+}
+
+.team-showcase-intro {
+  max-width: 34rem;
+  color: rgba(247, 247, 245, 0.78);
+}
+
+.team-showcase-intro h3 {
+  color: #f7f7f5;
+  margin-bottom: 0.65rem;
+}
+
+.team-showcase-intro p {
+  margin: 0;
+  color: rgba(247, 247, 245, 0.68);
+}
+
+@media (min-width: 1024px) {
+  .team-showcase-top {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4rem;
+    margin-bottom: 3.75rem;
+  }
+}
+
+/* Carousel in normal flow, full-bleed across 100vw so JS centers dead-on 50vw */
+.team--showcase .team-slider {
+  position: relative !important;
+  top: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 100vw !important;
+  height: auto !important;
+  margin: 0 !important;
+  z-index: 2 !important;
+  pointer-events: auto;
+}
+
+.team--showcase .team-slider__slides-container {
+  height: auto !important;
+  padding: 2.75rem 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.team--showcase .team-card__inner {
+  width: 76vw !important;
+  margin-right: 7vw !important;
+  background: transparent !important;
+}
+
+@media (min-width: 768px) {
+  .team--showcase .team-card__inner {
+    width: 60vw !important;
+    margin-right: 8vw !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team--showcase .team-card__inner {
+    width: 44vw !important;
+    max-width: 680px !important;
+    margin-right: 8.5vw !important;
+  }
+  .team--showcase .team-slider__slides-container {
+    padding: 3.25rem 0 !important;
+  }
+}
+
+.team--showcase .team-card__image {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 1.25rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+  opacity: 1 !important;
+  transform-origin: center center;
+}
+
+/* Bottom bar right underneath the active 16:10 showcase card */
+.team--showcase .team-slider__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 76vw;
+  max-width: 760px;
+  margin: 1.25rem auto 0;
+  position: relative;
+  z-index: 4;
+}
+
+@media (min-width: 768px) {
+  .team--showcase .team-slider__bottom {
+    flex-direction: row;
+    align-items: center;
+    width: 66vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team--showcase .team-slider__bottom {
+    width: 49.5vw;
+    max-width: 760px;
+    margin-top: 1.75rem;
+  }
+}
+
+.team--showcase .team-slider__content {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  width: 100% !important;
+  min-height: 7.25rem;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 1 1 auto;
+}
+
+.team--showcase .team-slider__content__item {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.team--showcase .team-card__content {
+  margin: 0 !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+
+@media (min-width: 768px) {
+  .team--showcase .team-card__content {
+    text-align: left !important;
+  }
+}
+
+.team--showcase .team-card__content h3 {
+  white-space: normal !important;
+  word-spacing: normal !important;
+  color: #f7f7f5;
+  margin-top: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.team--showcase .team-card__note {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: rgba(247, 247, 245, 0.65);
+  transform-origin: left center;
+  transform: scale(0);
+}
+
+@media (max-width: 767px) {
+  .team--showcase .team-card__note {
+    transform-origin: center center;
+  }
+}
+
+.team--showcase .team-slider__controls {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  height: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+  z-index: 5;
+}
