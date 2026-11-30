@@ -215,7 +215,7 @@
     stage.style.transform = `translate3d(0, ${pinY.toFixed(2)}px, 0)`;
 
     // Smoothly scroll the 3D Dala logo (_cones) upward out of frame with .footer
-    window.__footerExit = clamp((vh - rect.top) / vh, 0, 1);
+    window.__footerExit = 0;
     window.__whiteMix = 0;
     document.body.classList.remove('is-funnel-splitting', 'is-light-section');
 
@@ -265,7 +265,8 @@ document.addEventListener("click", function (e) {
   e.preventDefault();
   var target = document.getElementById("funnel-anatomy");
   if (!target) return;
-  var top = target.getBoundingClientRect().top + window.scrollY;
+  var curScroll = window.__ASS ? window.__ASS.currentPos : window.scrollY;
+  var top = target.getBoundingClientRect().top + curScroll;
   if (window.__ASS && typeof window.__ASS.scrollTo === "function") {
     window.__ASS.scrollTo(top);
   } else {
