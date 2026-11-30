@@ -257,3 +257,18 @@
     boot();
   }
 })();
+
+/* Funnel nav anchor */
+document.addEventListener("click", function (e) {
+  var btn = e.target && e.target.closest ? e.target.closest('[anchor-link="funnel-anatomy"]') : null;
+  if (!btn) return;
+  e.preventDefault();
+  var target = document.getElementById("funnel-anatomy");
+  if (!target) return;
+  var top = target.getBoundingClientRect().top + window.scrollY;
+  if (window.__ASS && typeof window.__ASS.scrollTo === "function") {
+    window.__ASS.scrollTo(top);
+  } else {
+    window.scrollTo({ top: top, behavior: "smooth" });
+  }
+});
