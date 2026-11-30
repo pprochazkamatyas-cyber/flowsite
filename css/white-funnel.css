@@ -512,3 +512,15 @@
     font-size: 1.1rem;
   }
 }
+
+
+/* FlowSite widened SVG logo sizing */
+.header__logo {
+  width: 9.75rem !important;
+  height: 3rem !important;
+}
+.header__logo svg,
+.footer__logo svg {
+  width: 100% !important;
+  height: 100% !important;
+}
